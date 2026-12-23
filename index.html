@@ -207,7 +207,28 @@
   heap.load("466671115");
 </script>
 
-<script data-cfasync="false" async type="text/javascript" src="//hj.veniammiscast.com/rb8ctGI5GGQTlD8/156359"></script>
+<script>
+  (function () {
+    var adsEnabled = localStorage.getItem("moonflix_ads_enabled") !== "false";
+    var disabledUntil = Number(localStorage.getItem("moonflix_ads_disabled_until"));
+
+    if (!adsEnabled && disabledUntil > Date.now()) {
+      return;
+    }
+
+    if (!adsEnabled) {
+      localStorage.removeItem("moonflix_ads_enabled");
+      localStorage.removeItem("moonflix_ads_disabled_until");
+    }
+
+    var adScript = document.createElement("script");
+    adScript.dataset.cfasync = "false";
+    adScript.async = true;
+    adScript.type = "text/javascript";
+    adScript.src = "https://hj.veniammiscast.com/rb8ctGI5GGQTlD8/156359";
+    document.body.appendChild(adScript);
+  })();
+</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c5ec2ec1-f7dd-4f26-ab49-15d82c2393e9"></script>
 
 </body>
